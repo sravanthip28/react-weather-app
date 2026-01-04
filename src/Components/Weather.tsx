@@ -15,6 +15,7 @@ type WeatherData = {
   temp: number;
   location: string;
   icon: string;
+  feelsLike: number;
 };
 
 const Weather = () => {
@@ -68,6 +69,7 @@ const Weather = () => {
         temp: Math.floor(data.main.temp),
         location: data.name,
         icon,
+        feelsLike:Math.floor(data.main.feels_like)
       });
     } catch (error) {
       console.log(error);
@@ -93,7 +95,9 @@ const Weather = () => {
           }}
         />
       </div>
+      {/* <p className="curr-weather">Current weather</p> */}
       <img src={weatherData?.icon} alt="" className="weather-icon" />
+      <p className="curr-weather">Feels like {weatherData ? `${weatherData.feelsLike} °F` : "--"}</p>
       <p className="temparature">
         {weatherData ? `${weatherData.temp} °F` : "--"}
       </p>
